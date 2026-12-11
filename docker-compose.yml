@@ -1,0 +1,20 @@
+# Train first:  python train.py   (creates models/threatlens.joblib)
+services:
+  api:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      THREATLENS_API_KEY: ${THREATLENS_API_KEY:-dev-key}
+      THREATLENS_MODEL: /app/models/threatlens.joblib
+      THREATLENS_DB: /data/threatlens.db
+    volumes:
+      - ./models:/app/models:ro
+      - ./runtime:/data
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0
+    ports: ["8501:8501"]
+    environment:
+      THREATLENS_API: http://api:8000
+      THREATLENS_API_KEY: ${THREATLENS_API_KEY:-dev-key}
+    depends_on: [api]

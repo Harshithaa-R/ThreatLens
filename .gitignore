@@ -1,0 +1,9 @@
+__pycache__/
+.venv/
+.pytest_cache/
+data/*.csv
+data/CIC-IDS2017/
+models/*.joblib
+results/*.json
+*.db
+runtime/
